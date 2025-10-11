@@ -1,13 +1,14 @@
 {
   "version": 2,
-  "builds": [
-    { "src": "dist/hommy/server/server.mjs", "use": "@vercel/node" },
-    { "src": "dist/hommy/browser/**", "use": "@vercel/static" }
-  ],
+  "functions": {
+    "api/server.ts": {
+      "runtime": "nodejs22.x"
+    }
+  },
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "dist/hommy/server/server.mjs"
+      "dest": "/api/server.ts"
     }
   ]
 }

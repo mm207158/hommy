@@ -7,7 +7,9 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 
-const browserDistFolder = join(import.meta.dirname, '../ ');
+// The browser distribution folder must point to the built "browser" output
+// so that static assets are served correctly in production environments.
+const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
@@ -67,3 +69,6 @@ if (isMainModule(import.meta.url)) {
  * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
  */
 export const reqHandler = createNodeRequestHandler(app);
+// Vercel's Node runtime expects a default export function as the request handler.
+// Exporting the same handler as the default enables the serverless function entry point.
+export default reqHandler;
