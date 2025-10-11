@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:hommy": "node dist/hommy/server/server.mjs"
+    "serve:ssr:hommy": "node dist/hommy/server/server.mjs",
+    "build:ssr": "ng build && ng run hommy:server",
+    "serve:ssr": "node dist/hommy/server/server.mjs",
+    "dev:ssr": "ng run hommy:serve-ssr"
   },
   "prettier": {
     "printWidth": 100,
