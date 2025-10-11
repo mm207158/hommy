@@ -1,14 +1,21 @@
 {
   "version": 2,
-  "functions": {
-    "api/server.ts": {
-      "runtime": "nodejs22.x"
-    }
-  },
-  "routes": [
+  "buildCommand": "npm run build",
+  "builds": [
     {
-      "src": "/(.*)",
-      "dest": "/api/server.ts"
+      "src": "api/server.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "dist/hommy/server/**",
+          "dist/hommy/browser/**"
+        ],
+        "memory": 1024,
+        "maxLambdaSize": "50mb"
+      }
     }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/server.ts" }
   ]
 }
